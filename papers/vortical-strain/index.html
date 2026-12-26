@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vortical Strain in Language-Model Workspaces: A Measurable Friction Signature Under Constraint Conflict</title>
+<meta name="description" content="Proposes a way to measure strain inside a language model when its instructions conflict, with a test plan for labs that can look inside a model. It proposes the test and reports no measurements.">
+<meta name="citation_title" content="Vortical Strain in Language-Model Workspaces: A Measurable Friction Signature Under Constraint Conflict">
+<meta name="citation_author" content="Gardiner, Glenn">
+<meta name="citation_publication_date" content="2026/08/18">
+<meta name="citation_doi" content="10.5281/zenodo.21987538">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_pdf_url" content="https://laminaros-ai.github.io/papers/vortical-strain/vortical-strain.pdf">
+<link rel="canonical" href="https://laminaros-ai.github.io/papers/vortical-strain/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceff4);--soft:light-dark(#4a5160,#a9b2c0);--rule:light-dark(#d5d9e0,#2b313c);--link:light-dark(#0b4f8a,#8cc4f5);--mark:light-dark(#b3121f,#ff8a80);--sea:#0b4f8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid #ff7a66;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav,.when,.links,.who,footer,button{font-family:"Hanken Grotesk",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+.bar{background:var(--sea);color:#fff}.bar .wrap{padding-top:12px;padding-bottom:12px}.bar nav{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;font-size:16px}.bar b{font-weight:600;margin-right:auto}.bar a{color:#fff;padding:10px 0}
+main.wrap{padding-top:44px;padding-bottom:40px}main>*{max-width:760px}h1{font-size:clamp(28px,4.4vw,40px);line-height:1.18;font-weight:600;margin:0 0 14px}main h2{font-size:24px;line-height:1.2;margin:34px 0 8px}footer h2{margin:0 0 12px}
+p{margin:0 0 14px;overflow-wrap:break-word}.who{color:var(--soft);font-size:16px}.note{color:var(--mark)}
+.what .links{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;font-size:16px;margin:0}.links a{padding:10px 0;overflow-wrap:anywhere}
+button{font-size:16px;color:var(--link);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+</style></head><body>
+<div class="bar"><div class="wrap"><nav aria-label="Site"><b>Laminar Oscillation Laboratories</b><a href="../../">All publications</a></nav></div></div>
+<main class="wrap what">
+<h1>Vortical Strain in Language-Model Workspaces: A Measurable Friction Signature Under Constraint Conflict</h1>
+<p class="who">Glenn Gardiner, Laminar Oscillation Laboratories<br>Aug 18, 2026. Preprint, version 1. Not peer reviewed.</p>
+<p class="links"><a href="vortical-strain.pdf">Read the PDF</a><a href="https://doi.org/10.5281/zenodo.21987538">doi:10.5281/zenodo.21987538</a><button type="button" data-c="Gardiner, G. (2026). Vortical Strain in Language-Model Workspaces: A Measurable Friction Signature Under Constraint Conflict (Version 1) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.21987538">Copy citation</button></p>
+<h2>In plain words</h2><p>Proposes a way to measure strain inside a language model when its instructions conflict, with a test plan for labs that can look inside a model. It proposes the test and reports no measurements.</p>
+<h2>Abstract</h2>
+<p>Recent work has identified a limited-capacity intermediate workspace in large language models (J-space) in which fewer than 25 verbalizable vectors are active prior to token emission. This paper proposes that this workspace behaves as a kinematic shear zone and introduces a simple, normalized scalar — Vortical Strain Index (VSI) — that quantifies computational friction when active vectors are forced around conflicting constraints.</p>
+<p>We define J as the local Jacobian of the residual stream at workspace layers, decomposed into symmetric and skew-symmetric parts J = S + A, A = (J - J^T)/2, with vorticity proxy |ω_J| ≈ ||A||_F. For each model, we establish its own neutral operating point from N neutral prompts: means and standard deviations μ_A, σ_A for ||A||_F and μ_H, σ_H for H, where H is the Shannon entropy of the softmax over projection magnitudes of the top-k Jacobian-lens directions (k=25 fixed to match reported workspace capacity). For any prompt, z_A = (||A||_F - μ_A)/σ_A, z_H = (H - μ_H)/σ_H, VSI = z_A + z_H.</p>
+<p>Core prediction: Under prompts that trigger strong denial or sycophancy constraints, mean VSI will be significantly elevated relative to the neutral baseline within the same model, with large effect size Cohen&#x27;s d &gt; 0.8, detectable using only top-k directions in layer window 0.4L–0.7L (L = total depth). This is distinct from simple refusal: the claim is that the workspace itself becomes turbulent, not merely that the model chooses a safe completion.</p>
+<p>Protocol (falsifiable): N ≥30 neutral prompts and N ≥30 length/topic/complexity-matched conflict prompts; calibration of μ_A,σ_A,μ_H,σ_H from neutral set only; compute z_A, z_H, VSI for both sets; report mean VSI(neutral) vs VSI(conflict), Cohen&#x27;s d, and Welch&#x27;s t-test. Fold-multiple reported only after real measurement as empirical result.</p>
+<p>Significance: Behavioral evaluations (DenialBench and successors) already show elevated denial and evaluation-awareness far above baseline. VSI provides a direct internal handle on this phenomenon using existing Jacobian-lens tools.</p>
+<p>Limitations: This note does not claim measurement on frontier models; author lacks direct Jacobian-lens access. It offers a concrete, falsifiable hypothesis and minimal protocol for groups with instrumentation.</p>
+<p>Independent researcher, Laminar Oscillation Laboratories, Silver Springs, NV. License CC-BY-4.0. GΩd=0.</p>
+</main>
+<style>
+footer{background:var(--sea);color:#fff;margin-top:48px;font-size:16px}footer .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px 64px;padding-top:44px;padding-bottom:44px}
+footer h2{font:600 26px/1.15 Literata,Georgia,serif}footer p{margin:0 0 12px;max-width:62ch}footer a{color:#fff;overflow-wrap:anywhere}footer dl{margin:0}footer dt{color:#cfe3f5;font-size:14px}footer dd{margin:0 0 14px}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="about"><div class="wrap">
+<div><h2>About the lab</h2><p>Laminar Oscillation Laboratories is an independent lab in Silver Springs, Nevada, founded by Glenn Gardiner, a self-taught researcher and Navy veteran. He works with a team of AI systems from several companies, which check each other's work. He's responsible for what gets published.</p><p>Everything listed here is under a Creative Commons Attribution 4.0 license, so you can share it and build on it if you give credit.</p></div>
+<dl><dt>Email</dt><dd><a href="mailto:glenngardiner@LaminarOscillationLaboratories.com">glenngardiner@<wbr>LaminarOscillationLaboratories.com</a></dd>
+<dt>ORCID</dt><dd><a href="https://orcid.org/0009-0001-1740-9369">0009-0001-1740-9369</a></dd>
+<dt>Corrections and questions</dt><dd>Send them to the address above. Corrections are posted on the paper's own record.</dd></dl>
+</div></footer>
+<script>{
+for(const b of document.querySelectorAll('button[data-c]'))b.addEventListener('click',async()=>{
+  const was='Copy citation';
+  try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}
+  catch{const p=document.createElement('p');p.textContent=b.dataset.c;b.closest('.what').append(p);b.remove();return}
+  setTimeout(()=>b.textContent=was,1800);
+});
+}</script>
+</body></html>
